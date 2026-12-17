@@ -1,0 +1,81 @@
+{
+  "scope": "SYNTHETIC workload only (seed=42). Not a measurement of real-world accuracy.",
+  "entries": 40000,
+  "all_pairs": 799980000,
+  "candidate_pairs": 659287,
+  "reduction_percent": 99.9176,
+  "bucket_cap": 100,
+  "skipped_blocks": 107,
+  "skipped_block_examples": [
+    [
+      "d:vave",
+      2089
+    ],
+    [
+      "d:vlve",
+      2089
+    ],
+    [
+      "d:alve",
+      2088
+    ],
+    [
+      "d:vale",
+      2088
+    ],
+    [
+      "d:valv",
+      2088
+    ],
+    [
+      "d:valve",
+      2088
+    ],
+    [
+      "w:valve",
+      2088
+    ],
+    [
+      "d:sprng",
+      2048
+    ],
+    [
+      "d:sping",
+      2047
+    ],
+    [
+      "d:sprig",
+      2046
+    ]
+  ],
+  "exact_signature_blocks_star_edges": 1470,
+  "parse_seconds": 3.761,
+  "blocking_seconds": 0.909,
+  "comparison_seconds": 26.242,
+  "cluster_seconds": 0.823,
+  "candidate_label_counts": {
+    "duplicate": 1732,
+    "possible duplicate": 42831,
+    "unique": 614724
+  },
+  "duplicate_clusters": 1470,
+  "largest_cluster": 5,
+  "clusters_with_canonical_name": 1470,
+  "rejected_merges": 0,
+  "vetoed_pairs_inside_a_cluster": 0,
+  "seeded_pairs": {
+    "duplicate": {
+      "seeded": 200,
+      "retrieved": 200,
+      "labelled_as_seeded": 200,
+      "labelled_duplicate_unsafely": 0
+    },
+    "possible duplicate": {
+      "seeded": 200,
+      "retrieved": 200,
+      "labelled_as_seeded": 200,
+      "labelled_duplicate_unsafely": 0
+    }
+  },
+  "note": "Pairs not retrieved by blocking were not assessed; they are NOT counted as unique."
+}

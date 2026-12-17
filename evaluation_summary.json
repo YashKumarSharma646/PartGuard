@@ -1,0 +1,970 @@
+{
+  "n": 82,
+  "correct": 81,
+  "accuracy": 0.9878,
+  "per_class": {
+    "duplicate": {
+      "precision": 1.0,
+      "recall": 0.96,
+      "f1": 0.9796,
+      "support": 25,
+      "predicted": 24
+    },
+    "possible duplicate": {
+      "precision": 0.9583,
+      "recall": 1.0,
+      "f1": 0.9787,
+      "support": 23,
+      "predicted": 24
+    },
+    "unique": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 34,
+      "predicted": 34
+    }
+  },
+  "duplicate_precision": 1.0,
+  "unsafe_duplicates": 0,
+  "total_penalty": 1,
+  "avg_penalty": 0.0122,
+  "matrix": {
+    "duplicate": {
+      "duplicate": 24,
+      "possible duplicate": 1,
+      "unique": 0
+    },
+    "possible duplicate": {
+      "duplicate": 0,
+      "possible duplicate": 23,
+      "unique": 0
+    },
+    "unique": {
+      "duplicate": 0,
+      "possible duplicate": 0,
+      "unique": 34
+    }
+  },
+  "penalties": {
+    "duplicate": {
+      "duplicate": 0,
+      "possible duplicate": 1,
+      "unique": 5
+    },
+    "possible duplicate": {
+      "duplicate": 50,
+      "possible duplicate": 0,
+      "unique": 2
+    },
+    "unique": {
+      "duplicate": 100,
+      "possible duplicate": 1,
+      "unique": 0
+    }
+  },
+  "tests": [
+    {
+      "id": "1",
+      "category": "required",
+      "name_a": "10mm torx screw",
+      "name_b": "torx screw 10 mm/MM",
+      "expected": "duplicate",
+      "actual": "duplicate",
+      "correct": true,
+      "similarity": 1.0,
+      "reason": "all explicit attributes identical after normalization; evidence: length_mm={10}, family={screw}, drive={torx}"
+    },
+    {
+      "id": "2",
+      "category": "required",
+      "name_a": "10mm torx screw",
+      "name_b": "11mm torx screw",
+      "expected": "unique",
+      "actual": "unique",
+      "correct": true,
+      "similarity": 1.0,
+      "reason": "VETO conflict: length_mm {10} vs {11}"
+    },
+    {
+      "id": "3",
+      "category": "required",
+      "name_a": "B/T top cover",
+      "name_b": "Top cover",
+      "expected": "possible duplicate",
+      "actual": "possible duplicate",
+      "correct": true,
+      "similarity": 0.742,
+      "reason": "no conflict but missing/partial attributes: variant partly specified ({b/t, top} vs {top}); evidence: family={cover}"
+    },
+    {
+      "id": "4",
+      "category": "required",
+      "name_a": "L/T top cover",
+      "name_b": "B/T top cover",
+      "expected": "unique",
+      "actual": "unique",
+      "correct": true,
+      "similarity": 0.712,
+      "reason": "VETO conflict: variant {l/t, top} vs {b/t, top}"
+    },
+    {
+      "id": "5",
+      "category": "case",
+      "name_a": "10mm torx screw",
+      "name_b": "10MM TORX SCREW",
+      "expected": "duplicate",
+      "actual": "duplicate",
+      "correct": true,
+      "similarity": 1.0,
+      "reason": "all explicit attributes identical after normalization; evidence: length_mm={10}, family={screw}, drive={torx}"
+    },
+    {
+      "id": "6",
+      "category": "whitespace",
+      "name_a": "  10mm   torx  screw ",
+      "name_b": "10mm torx screw",
+      "expected": "duplicate",
+      "actual": "duplicate",
+      "correct": true,
+      "similarity": 1.0,
+      "reason": "all explicit attributes identical after normalization; evidence: length_mm={10}, family={screw}, drive={torx}"
+    },
+    {
+      "id": "7",
+      "category": "unit_conversion",
+      "name_a": "10mm torx screw",
+      "name_b": "1 cm torx screw",
+      "expected": "duplicate",
+      "actual": "duplicate",
+      "correct": true,
+      "similarity": 1.0,
+      "reason": "all explicit attributes identical after normalization; evidence: length_mm={10}, family={screw}, drive={torx}"
+    },
+    {
+      "id": "8",
+      "category": "plural",
+      "name_a": "10mm torx screw",
+      "name_b": "10 mm torx screws",
+      "expected": "duplicate",
+      "actual": "duplicate",
+      "correct": true,
+      "similarity": 1.0,
+      "reason": "all explicit attributes identical after normalization; evidence: length_mm={10}, family={screw}, drive={torx}"
+    },
+    {
+      "id": "9",
+      "category": "typed_reorder",
+      "name_a": "torx screw 10mm",
+      "name_b": "screw torx 10 mm",
+      "expected": "duplicate",
+      "actual": "duplicate",
+      "correct": true,
+      "similarity": 0.75,
+      "reason": "all explicit attributes identical after normalization; evidence: length_mm={10}, family={screw}, drive={torx}"
+    },
+    {
+      "id": "10",
+      "category": "unit_conversion",
+      "name_a": "1.5 kW motor",
+      "name_b": "1500 W motor",
+      "expected": "duplicate",
+      "actual": "duplicate",
+      "correct": true,
+      "similarity": 1.0,
+      "reason": "all explicit attributes identical after normalization; evidence: power_w={1500}, family={motor}"
+    },
+    {
+      "id": "11",
+      "category": "unit_conversion",
+      "name_a": "2 kW motor",
+      "name_b": "2000W motor",
+      "expected": "duplicate",
+      "actual": "duplicate",
+      "correct": true,
+      "similarity": 1.0,
+      "reason": "all explicit attributes identical after normalization; evidence: power_w={2000}, family={motor}"
+    },
+    {
+      "id": "12",
+      "category": "changed_size",
+      "name_a": "1.5 kW motor",
+      "name_b": "1.1 kW motor",
+      "expected": "unique",
+      "actual": "unique",
+      "correct": true,
+      "similarity": 1.0,
+      "reason": "VETO conflict: power_w {1500} vs {1100}"
+    },
+    {
+      "id": "13",
+      "category": "unit_conversion",
+      "name_a": "500 ml bottle cleaner",
+      "name_b": "0.5 l bottle cleaner",
+      "expected": "duplicate",
+      "actual": "possible duplicate",
+      "correct": false,
+      "similarity": 1.0,
+      "reason": "identical description but insufficient identity evidence (needs family + explicit spec, or matching part code); evidence: volume_ml={500}, shared words {bottle, cleaner}"
+    },
+    {
+      "id": "14",
+      "category": "unit_conversion",
+      "name_a": "1 m hydraulic hose",
+      "name_b": "100 cm hydraulic hose",
+      "expected": "duplicate",
+      "actual": "duplicate",
+      "correct": true,
+      "similarity": 1.0,
+      "reason": "all explicit attributes identical after normalization; evidence: length_mm={1000}, family={hose}, shared words {hydraulic}"
+    },
+    {
+      "id": "15",
+      "category": "changed_size",
+      "name_a": "1 m hydraulic hose",
+      "name_b": "1.5 m hydraulic hose",
+      "expected": "unique",
+      "actual": "unique",
+      "correct": true,
+      "similarity": 1.0,
+      "reason": "VETO conflict: length_mm {1000} vs {1500}"
+    },
+    {
+      "id": "16",
+      "category": "spelling",
+      "name_a": "12mm torx screw",
+      "name_b": "12mm torx scerw",
+      "expected": "possible duplicate",
+      "actual": "possible duplicate",
+      "correct": true,
+      "similarity": 0.617,
+      "reason": "possible spelling variant 'screw'~'scerw'; family '{screw}' on one side only; evidence: length_mm={12}, drive={torx}"
+    },
+    {
+      "id": "17",
+      "category": "spelling",
+      "name_a": "hex bolt M8x30",
+      "name_b": "hex blot M8x30",
+      "expected": "possible duplicate",
+      "actual": "possible duplicate",
+      "correct": true,
+      "similarity": 0.628,
+      "reason": "possible spelling variant 'bolt'~'blot'; family '{bolt}' on one side only; evidence: head={hex_head}, dims={m8x30}"
+    },
+    {
+      "id": "18",
+      "category": "spelling",
+      "name_a": "ball bearing 6204",
+      "name_b": "ball baering 6204",
+      "expected": "possible duplicate",
+      "actual": "possible duplicate",
+      "correct": true,
+      "similarity": 0.625,
+      "reason": "possible spelling variant 'bearing'~'baering'; family '{bearing}' on one side only; evidence: code {6204}, shared words {ball}"
+    },
+    {
+      "id": "19",
+      "category": "changed_size",
+      "name_a": "hex bolt M8x30",
+      "name_b": "hex bolt M8x35",
+      "expected": "unique",
+      "actual": "unique",
+      "correct": true,
+      "similarity": 1.0,
+      "reason": "VETO conflict: dims {m8x30} vs {m8x35}"
+    },
+    {
+      "id": "20",
+      "category": "changed_size",
+      "name_a": "hex bolt M8x30",
+      "name_b": "hex bolt M10x30",
+      "expected": "unique",
+      "actual": "unique",
+      "correct": true,
+      "similarity": 1.0,
+      "reason": "VETO conflict: dims {m8x30} vs {m10x30}"
+    },
+    {
+      "id": "21",
+      "category": "alias",
+      "name_a": "Hex Bolt M8 x 30 Gr 8.8 ZP",
+      "name_b": "hex bolt m8x30 8.8 zinc plated",
+      "expected": "duplicate",
+      "actual": "duplicate",
+      "correct": true,
+      "similarity": 1.0,
+      "reason": "all explicit attributes identical after normalization; evidence: family={bolt}, head={hex_head}, finish={zinc_plated}, dims={m8x30}, grade={8.8}"
+    },
+    {
+      "id": "22",
+      "category": "grade_conflict",
+      "name_a": "hex bolt M8x30 8.8",
+      "name_b": "hex bolt M8x30 10.9",
+      "expected": "unique",
+      "actual": "unique",
+      "correct": true,
+      "similarity": 1.0,
+      "reason": "VETO conflict: grade {8.8} vs {10.9}"
+    },
+    {
+      "id": "23",
+      "category": "grade_conflict",
+      "name_a": "hex bolt M8x30 A2-70",
+      "name_b": "hex bolt M8x30 A4-70",
+      "expected": "unique",
+      "actual": "unique",
+      "correct": true,
+      "similarity": 1.0,
+      "reason": "VETO conflict: grade {70, a2} vs {70, a4}"
+    },
+    {
+      "id": "24",
+      "category": "missing_attribute",
+      "name_a": "hex bolt M8x30 8.8",
+      "name_b": "hex bolt M8x30",
+      "expected": "possible duplicate",
+      "actual": "possible duplicate",
+      "correct": true,
+      "similarity": 1.0,
+      "reason": "no conflict but missing/partial attributes: grade '{8.8}' on one side only; evidence: family={bolt}, head={hex_head}, dims={m8x30}"
+    },
+    {
+      "id": "25",
+      "category": "ordered_dims",
+      "name_a": "flange plate 10x20mm",
+      "name_b": "flange plate 10 x 20 mm",
+      "expected": "duplicate",
+      "actual": "duplicate",
+      "correct": true,
+      "similarity": 1.0,
+      "reason": "all explicit attributes identical after normalization; evidence: family={plate}, dims={10x20mm}, shared words {flange}"
+    },
+    {
+      "id": "26",
+      "category": "ordered_dims",
+      "name_a": "flange plate 10x20mm",
+      "name_b": "flange plate 20x10mm",
+      "expected": "unique",
+      "actual": "unique",
+      "correct": true,
+      "similarity": 1.0,
+      "reason": "VETO conflict: dims {10x20mm} vs {20x10mm}"
+    },
+    {
+      "id": "27",
+      "category": "ordered_dims",
+      "name_a": "flange plate 1x2cm",
+      "name_b": "flange plate 10x20mm",
+      "expected": "duplicate",
+      "actual": "duplicate",
+      "correct": true,
+      "similarity": 1.0,
+      "reason": "all explicit attributes identical after normalization; evidence: family={plate}, dims={10x20mm}, shared words {flange}"
+    },
+    {
+      "id": "28",
+      "category": "ordered_dims",
+      "name_a": "flange plate 10x20x5mm",
+      "name_b": "flange plate 10x20x6mm",
+      "expected": "unique",
+      "actual": "unique",
+      "correct": true,
+      "similarity": 1.0,
+      "reason": "VETO conflict: dims {10x20x5mm} vs {10x20x6mm}"
+    },
+    {
+      "id": "29",
+      "category": "code",
+      "name_a": "bearing 6204-2RS",
+      "name_b": "6204-2RS brg",
+      "expected": "duplicate",
+      "actual": "duplicate",
+      "correct": true,
+      "similarity": 1.0,
+      "reason": "all explicit attributes identical after normalization; evidence: code {62042rs}, family={bearing}"
+    },
+    {
+      "id": "30",
+      "category": "code_conflict",
+      "name_a": "bearing 6204-2RS",
+      "name_b": "bearing 6205-2RS",
+      "expected": "unique",
+      "actual": "unique",
+      "correct": true,
+      "similarity": 1.0,
+      "reason": "VETO conflict: part code {62042rs} vs {62052rs}"
+    },
+    {
+      "id": "31",
+      "category": "code",
+      "name_a": "valve PN-104233",
+      "name_b": "valve PN 104233",
+      "expected": "duplicate",
+      "actual": "duplicate",
+      "correct": true,
+      "similarity": 1.0,
+      "reason": "all explicit attributes identical after normalization; evidence: code {104233}, family={valve}"
+    },
+    {
+      "id": "32",
+      "category": "code_conflict",
+      "name_a": "valve PN-104233",
+      "name_b": "valve PN-104234",
+      "expected": "unique",
+      "actual": "unique",
+      "correct": true,
+      "similarity": 1.0,
+      "reason": "VETO conflict: part code {104233} vs {104234}"
+    },
+    {
+      "id": "33",
+      "category": "missing_code",
+      "name_a": "valve PN-104233 brass",
+      "name_b": "valve brass",
+      "expected": "possible duplicate",
+      "actual": "possible duplicate",
+      "correct": true,
+      "similarity": 1.0,
+      "reason": "no conflict but missing/partial attributes: part code on one side only; evidence: family={valve}, material={brass}"
+    },
+    {
+      "id": "34",
+      "category": "material_alias",
+      "name_a": "stainless steel 10mm torx screw",
+      "name_b": "SS 10mm torx screw",
+      "expected": "duplicate",
+      "actual": "duplicate",
+      "correct": true,
+      "similarity": 1.0,
+      "reason": "all explicit attributes identical after normalization; evidence: length_mm={10}, family={screw}, drive={torx}, material={stainless_steel}"
+    },
+    {
+      "id": "35",
+      "category": "material_conflict",
+      "name_a": "stainless steel 10mm torx screw",
+      "name_b": "steel 10mm torx screw",
+      "expected": "unique",
+      "actual": "unique",
+      "correct": true,
+      "similarity": 0.631,
+      "reason": "VETO conflict: material {stainless_steel} vs {steel}"
+    },
+    {
+      "id": "36",
+      "category": "material_conflict",
+      "name_a": "brass 10mm torx screw",
+      "name_b": "steel 10mm torx screw",
+      "expected": "unique",
+      "actual": "unique",
+      "correct": true,
+      "similarity": 0.625,
+      "reason": "VETO conflict: material {brass} vs {steel}"
+    },
+    {
+      "id": "37",
+      "category": "missing_attribute",
+      "name_a": "10mm torx screw",
+      "name_b": "steel 10mm torx screw",
+      "expected": "possible duplicate",
+      "actual": "possible duplicate",
+      "correct": true,
+      "similarity": 0.718,
+      "reason": "no conflict but missing/partial attributes: material '{steel}' on one side only; evidence: length_mm={10}, family={screw}, drive={torx}"
+    },
+    {
+      "id": "38",
+      "category": "drive_conflict",
+      "name_a": "10mm torx screw",
+      "name_b": "10mm phillips screw",
+      "expected": "unique",
+      "actual": "unique",
+      "correct": true,
+      "similarity": 0.417,
+      "reason": "VETO conflict: drive {torx} vs {phillips}"
+    },
+    {
+      "id": "39",
+      "category": "finish_conflict",
+      "name_a": "10mm torx screw zinc plated",
+      "name_b": "10mm torx screw galvanized",
+      "expected": "unique",
+      "actual": "unique",
+      "correct": true,
+      "similarity": 0.576,
+      "reason": "VETO conflict: finish {zinc_plated} vs {galvanized}"
+    },
+    {
+      "id": "40",
+      "category": "finish_alias",
+      "name_a": "10mm torx screw ZP",
+      "name_b": "10mm torx screw zinc-plated",
+      "expected": "duplicate",
+      "actual": "duplicate",
+      "correct": true,
+      "similarity": 1.0,
+      "reason": "all explicit attributes identical after normalization; evidence: length_mm={10}, family={screw}, drive={torx}, finish={zinc_plated}"
+    },
+    {
+      "id": "41",
+      "category": "missing_attribute",
+      "name_a": "M6 hex nut",
+      "name_b": "M6 hex nut zinc plated",
+      "expected": "possible duplicate",
+      "actual": "possible duplicate",
+      "correct": true,
+      "similarity": 0.667,
+      "reason": "no conflict but missing/partial attributes: finish '{zinc_plated}' on one side only; evidence: family={nut}, head={hex_head}, thread={m6}"
+    },
+    {
+      "id": "42",
+      "category": "family_conflict",
+      "name_a": "M6 hex nut",
+      "name_b": "M6 hex bolt",
+      "expected": "unique",
+      "actual": "unique",
+      "correct": true,
+      "similarity": 0.567,
+      "reason": "VETO conflict: family {nut} vs {bolt}"
+    },
+    {
+      "id": "43",
+      "category": "thread_conflict",
+      "name_a": "M6 hex nut",
+      "name_b": "M8 hex nut",
+      "expected": "unique",
+      "actual": "unique",
+      "correct": true,
+      "similarity": 1.0,
+      "reason": "VETO conflict: thread {m6} vs {m8}"
+    },
+    {
+      "id": "44",
+      "category": "case",
+      "name_a": "M6 hex nut",
+      "name_b": "M6 HEX NUT",
+      "expected": "duplicate",
+      "actual": "duplicate",
+      "correct": true,
+      "similarity": 1.0,
+      "reason": "all explicit attributes identical after normalization; evidence: family={nut}, head={hex_head}, thread={m6}"
+    },
+    {
+      "id": "45",
+      "category": "fraction",
+      "name_a": "1/4 in hex bolt",
+      "name_b": "1/2 in hex bolt",
+      "expected": "unique",
+      "actual": "unique",
+      "correct": true,
+      "similarity": 1.0,
+      "reason": "VETO conflict: special {frac:1/4in} vs {frac:1/2in}"
+    },
+    {
+      "id": "46",
+      "category": "fraction",
+      "name_a": "1/4\" hex bolt",
+      "name_b": "1/4 in hex bolt",
+      "expected": "possible duplicate",
+      "actual": "possible duplicate",
+      "correct": true,
+      "similarity": 1.0,
+      "reason": "uncertain specification - review: A: fraction; B: fraction; evidence: family={bolt}, head={hex_head}, special={frac:1/4in}"
+    },
+    {
+      "id": "47",
+      "category": "fraction",
+      "name_a": "1/4 in hex bolt",
+      "name_b": "6.35mm hex bolt",
+      "expected": "possible duplicate",
+      "actual": "possible duplicate",
+      "correct": true,
+      "similarity": 1.0,
+      "reason": "uncertain specification - review: A: fraction; length_mm on one side only; special '{frac:1/4in}' on one side only; evidence: family={bolt}, head={hex_head}"
+    },
+    {
+      "id": "48",
+      "category": "range",
+      "name_a": "O-ring 10-20mm",
+      "name_b": "O-ring 10-20mm",
+      "expected": "possible duplicate",
+      "actual": "possible duplicate",
+      "correct": true,
+      "similarity": 1.0,
+      "reason": "uncertain specification - review: A: range; B: range; evidence: family={o_ring}, special={range:10-20mm}"
+    },
+    {
+      "id": "49",
+      "category": "range",
+      "name_a": "O-ring 10-20mm",
+      "name_b": "O-ring 10-30mm",
+      "expected": "unique",
+      "actual": "unique",
+      "correct": true,
+      "similarity": 1.0,
+      "reason": "VETO conflict: special {range:10-20mm} vs {range:10-30mm}"
+    },
+    {
+      "id": "50",
+      "category": "alias",
+      "name_a": "O ring 20mm NBR",
+      "name_b": "o-ring 20 mm nbr",
+      "expected": "duplicate",
+      "actual": "duplicate",
+      "correct": true,
+      "similarity": 1.0,
+      "reason": "all explicit attributes identical after normalization; evidence: length_mm={20}, family={o_ring}, material={nbr}"
+    },
+    {
+      "id": "51",
+      "category": "material_conflict",
+      "name_a": "O-ring 20mm NBR",
+      "name_b": "O-ring 20mm viton",
+      "expected": "unique",
+      "actual": "unique",
+      "correct": true,
+      "similarity": 0.53,
+      "reason": "VETO conflict: material {nbr} vs {viton}"
+    },
+    {
+      "id": "52",
+      "category": "generic",
+      "name_a": "screw",
+      "name_b": "screw",
+      "expected": "possible duplicate",
+      "actual": "possible duplicate",
+      "correct": true,
+      "similarity": 1.0,
+      "reason": "identical description but insufficient identity evidence (needs family + explicit spec, or matching part code); evidence: family={screw}"
+    },
+    {
+      "id": "53",
+      "category": "generic",
+      "name_a": "assorted screws",
+      "name_b": "assorted screws",
+      "expected": "possible duplicate",
+      "actual": "possible duplicate",
+      "correct": true,
+      "similarity": 1.0,
+      "reason": "uncertain specification - review: A: vague term 'assorted'; B: vague term 'assorted'; evidence: family={screw}"
+    },
+    {
+      "id": "54",
+      "category": "generic",
+      "name_a": "misc parts",
+      "name_b": "misc parts",
+      "expected": "possible duplicate",
+      "actual": "possible duplicate",
+      "correct": true,
+      "similarity": 1.0,
+      "reason": "uncertain specification - review: A: vague term 'misc'; B: vague term 'misc'; evidence: shared words {parts}"
+    },
+    {
+      "id": "55",
+      "category": "generic",
+      "name_a": "top cover",
+      "name_b": "top cover",
+      "expected": "possible duplicate",
+      "actual": "possible duplicate",
+      "correct": true,
+      "similarity": 1.0,
+      "reason": "identical description but insufficient identity evidence (needs family + explicit spec, or matching part code); evidence: family={cover}, variant={top}"
+    },
+    {
+      "id": "56",
+      "category": "variant_conflict",
+      "name_a": "top cover",
+      "name_b": "bottom cover",
+      "expected": "unique",
+      "actual": "unique",
+      "correct": true,
+      "similarity": 0.548,
+      "reason": "VETO conflict: variant {top} vs {bottom}"
+    },
+    {
+      "id": "57",
+      "category": "variant_conflict",
+      "name_a": "LH bracket 50mm",
+      "name_b": "RH bracket 50mm",
+      "expected": "unique",
+      "actual": "unique",
+      "correct": true,
+      "similarity": 0.617,
+      "reason": "VETO conflict: variant {lh} vs {rh}"
+    },
+    {
+      "id": "58",
+      "category": "variant_alias",
+      "name_a": "L/H bracket 50mm",
+      "name_b": "LH bracket 50mm",
+      "expected": "duplicate",
+      "actual": "duplicate",
+      "correct": true,
+      "similarity": 1.0,
+      "reason": "all explicit attributes identical after normalization; evidence: length_mm={50}, family={bracket}, variant={lh}"
+    },
+    {
+      "id": "59",
+      "category": "missing_prefix",
+      "name_a": "LH bracket 50mm",
+      "name_b": "bracket 50mm",
+      "expected": "possible duplicate",
+      "actual": "possible duplicate",
+      "correct": true,
+      "similarity": 0.662,
+      "reason": "no conflict but missing/partial attributes: variant '{lh}' on one side only; evidence: length_mm={50}, family={bracket}"
+    },
+    {
+      "id": "60",
+      "category": "variant_conflict",
+      "name_a": "B/T top cover",
+      "name_b": "X/Y top cover",
+      "expected": "unique",
+      "actual": "unique",
+      "correct": true,
+      "similarity": 0.673,
+      "reason": "VETO conflict: variant {b/t, top} vs {top, x/y}"
+    },
+    {
+      "id": "61",
+      "category": "unrelated",
+      "name_a": "10mm torx screw",
+      "name_b": "M6 hex nut",
+      "expected": "unique",
+      "actual": "unique",
+      "correct": true,
+      "similarity": 0.045,
+      "reason": "VETO conflict: family {screw} vs {nut}"
+    },
+    {
+      "id": "62",
+      "category": "unrelated",
+      "name_a": "ball bearing 6204",
+      "name_b": "1.5 kW motor",
+      "expected": "unique",
+      "actual": "unique",
+      "correct": true,
+      "similarity": 0.059,
+      "reason": "VETO conflict: family {bearing} vs {motor}"
+    },
+    {
+      "id": "63",
+      "category": "color_conflict",
+      "name_a": "red paint 1 l",
+      "name_b": "blue paint 1 l",
+      "expected": "unique",
+      "actual": "unique",
+      "correct": true,
+      "similarity": 0.535,
+      "reason": "VETO conflict: color {red} vs {blue}"
+    },
+    {
+      "id": "64",
+      "category": "unit_conversion",
+      "name_a": "red paint 1 l",
+      "name_b": "red paint 1000 ml",
+      "expected": "duplicate",
+      "actual": "duplicate",
+      "correct": true,
+      "similarity": 1.0,
+      "reason": "all explicit attributes identical after normalization; evidence: volume_ml={1000}, family={paint}, color={red}"
+    },
+    {
+      "id": "65",
+      "category": "spacing",
+      "name_a": "24 V relay",
+      "name_b": "24V relay",
+      "expected": "duplicate",
+      "actual": "duplicate",
+      "correct": true,
+      "similarity": 1.0,
+      "reason": "all explicit attributes identical after normalization; evidence: voltage_v={24}, family={relay}"
+    },
+    {
+      "id": "66",
+      "category": "changed_size",
+      "name_a": "24 V relay",
+      "name_b": "12 V relay",
+      "expected": "unique",
+      "actual": "unique",
+      "correct": true,
+      "similarity": 1.0,
+      "reason": "VETO conflict: voltage_v {24} vs {12}"
+    },
+    {
+      "id": "67",
+      "category": "missing_attribute",
+      "name_a": "24 V relay",
+      "name_b": "relay",
+      "expected": "possible duplicate",
+      "actual": "possible duplicate",
+      "correct": true,
+      "similarity": 1.0,
+      "reason": "no conflict but missing/partial attributes: voltage_v on one side only; evidence: family={relay}"
+    },
+    {
+      "id": "68",
+      "category": "unit_conversion",
+      "name_a": "10 A fuse",
+      "name_b": "10000 mA fuse",
+      "expected": "duplicate",
+      "actual": "duplicate",
+      "correct": true,
+      "similarity": 1.0,
+      "reason": "all explicit attributes identical after normalization; evidence: current_a={10}, family={fuse}"
+    },
+    {
+      "id": "69",
+      "category": "changed_size",
+      "name_a": "10 A fuse",
+      "name_b": "16 A fuse",
+      "expected": "unique",
+      "actual": "unique",
+      "correct": true,
+      "similarity": 1.0,
+      "reason": "VETO conflict: current_a {10} vs {16}"
+    },
+    {
+      "id": "70",
+      "category": "spelling",
+      "name_a": "6 bar pressure sensor",
+      "name_b": "6 bar pressure sensr",
+      "expected": "possible duplicate",
+      "actual": "possible duplicate",
+      "correct": true,
+      "similarity": 0.649,
+      "reason": "possible spelling variant 'sensor'~'sensr'; family '{sensor}' on one side only; evidence: pressure_bar={6}, shared words {pressure}"
+    },
+    {
+      "id": "71",
+      "category": "incomparable_units",
+      "name_a": "6 bar pressure sensor",
+      "name_b": "87 psi pressure sensor",
+      "expected": "possible duplicate",
+      "actual": "possible duplicate",
+      "correct": true,
+      "similarity": 1.0,
+      "reason": "uncertain specification - review: incomparable units pressure_bar vs pressure_psi (no conversion assumed); pressure_bar on one side only; pressure_psi on one side only; evidence: family={sensor}, shared words {pressure}"
+    },
+    {
+      "id": "72",
+      "category": "changed_size",
+      "name_a": "6 bar pressure sensor",
+      "name_b": "10 bar pressure sensor",
+      "expected": "unique",
+      "actual": "unique",
+      "correct": true,
+      "similarity": 1.0,
+      "reason": "VETO conflict: pressure_bar {6} vs {10}"
+    },
+    {
+      "id": "73",
+      "category": "bare_number",
+      "name_a": "pump 24",
+      "name_b": "pump 36",
+      "expected": "unique",
+      "actual": "unique",
+      "correct": true,
+      "similarity": 1.0,
+      "reason": "VETO conflict: nums {24} vs {36}"
+    },
+    {
+      "id": "74",
+      "category": "extra_word",
+      "name_a": "10mm torx screw",
+      "name_b": "10mm torx machine screw",
+      "expected": "possible duplicate",
+      "actual": "possible duplicate",
+      "correct": true,
+      "similarity": 0.69,
+      "reason": "same family/specs but description differs (- vs {machine}); evidence: length_mm={10}, family={screw}, drive={torx}"
+    },
+    {
+      "id": "75",
+      "category": "word_order",
+      "name_a": "cover plate",
+      "name_b": "plate cover",
+      "expected": "possible duplicate",
+      "actual": "possible duplicate",
+      "correct": true,
+      "similarity": 0.727,
+      "reason": "same words but free-text order differs ('cover plate' vs 'plate cover'); reorder not auto-accepted; evidence: family={cover, plate}"
+    },
+    {
+      "id": "76",
+      "category": "extra_word",
+      "name_a": "steel shaft 20mm",
+      "name_b": "steel shaft 20mm keyed",
+      "expected": "possible duplicate",
+      "actual": "possible duplicate",
+      "correct": true,
+      "similarity": 0.726,
+      "reason": "same family/specs but description differs (- vs {keyed}); evidence: length_mm={20}, family={shaft}, material={steel}"
+    },
+    {
+      "id": "77",
+      "category": "alias",
+      "name_a": "countersunk M5x20 torx screw",
+      "name_b": "csk M5x20 torx screw",
+      "expected": "duplicate",
+      "actual": "duplicate",
+      "correct": true,
+      "similarity": 1.0,
+      "reason": "all explicit attributes identical after normalization; evidence: family={screw}, drive={torx}, head={countersunk}, dims={m5x20}"
+    },
+    {
+      "id": "78",
+      "category": "head_conflict",
+      "name_a": "pan M5x20 torx screw",
+      "name_b": "countersunk M5x20 torx screw",
+      "expected": "unique",
+      "actual": "unique",
+      "correct": true,
+      "similarity": 0.583,
+      "reason": "VETO conflict: head {pan} vs {countersunk}"
+    },
+    {
+      "id": "79",
+      "category": "descriptor",
+      "name_a": "timing belt 1200mm",
+      "name_b": "v-belt 1200mm",
+      "expected": "unique",
+      "actual": "unique",
+      "correct": true,
+      "similarity": 0.235,
+      "reason": "insufficient shared identity evidence; evidence: length_mm={1200}"
+    },
+    {
+      "id": "80",
+      "category": "vague",
+      "name_a": "approx 10mm spacer",
+      "name_b": "10mm spacer",
+      "expected": "possible duplicate",
+      "actual": "possible duplicate",
+      "correct": true,
+      "similarity": 0.566,
+      "reason": "uncertain specification - review: A: vague term 'approx'; evidence: length_mm={10}, shared words {spacer}"
+    },
+    {
+      "id": "81",
+      "category": "unrelated",
+      "name_a": "10mm torx screw",
+      "name_b": "hydraulic hose 10mm",
+      "expected": "unique",
+      "actual": "unique",
+      "correct": true,
+      "similarity": 0.125,
+      "reason": "VETO conflict: family {screw} vs {hose}"
+    },
+    {
+      "id": "82",
+      "category": "unicode",
+      "name_a": "\u00d810mm steel shaft",
+      "name_b": "dia 10 mm steel shaft",
+      "expected": "duplicate",
+      "actual": "duplicate",
+      "correct": true,
+      "similarity": 1.0,
+      "reason": "all explicit attributes identical after normalization; evidence: length_mm={10}, family={shaft}, material={steel}, shared words {dia}"
+    }
+  ]
+}

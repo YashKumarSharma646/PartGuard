@@ -1,0 +1,9 @@
+cluster_id,row,name,canonical_name,cluster_size,specification,note
+C00001,1,10mm torx screw,SCREW | TORX | 10 MM,2,family=screw|drive=torx|length_mm=10|desc=screw,generated from explicit attributes only
+C00001,2,torx screw 10 mm/MM,SCREW | TORX | 10 MM,2,family=screw|drive=torx|length_mm=10|desc=screw,generated from explicit attributes only
+C00002,7,Hex Bolt M8 x 30 Gr 8.8 ZP,BOLT | HEX HEAD | M8X30 | GR 8.8 | ZINC PLATED,2,family=bolt|head=hex_head|finish=zinc_plated|dims=m8x30|grade=8.8|desc=bolt,generated from explicit attributes only
+C00002,8,hex bolt m8x30 8.8 zinc plated,BOLT | HEX HEAD | M8X30 | GR 8.8 | ZINC PLATED,2,family=bolt|head=hex_head|finish=zinc_plated|dims=m8x30|grade=8.8|desc=bolt,generated from explicit attributes only
+C00003,10,bearing 6204-2RS,BEARING | PN 62042RS,2,family=bearing|codes=62042rs|desc=bearing,generated from explicit attributes only
+C00003,11,6204-2RS brg,BEARING | PN 62042RS,2,family=bearing|codes=62042rs|desc=bearing,generated from explicit attributes only
+C00004,13,1.5 kW motor,MOTOR | 1500 W,2,family=motor|power_w=1500|desc=motor,generated from explicit attributes only
+C00004,14,1500 W motor,MOTOR | 1500 W,2,family=motor|power_w=1500|desc=motor,generated from explicit attributes only

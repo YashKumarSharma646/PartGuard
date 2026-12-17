@@ -1,0 +1,83 @@
+id,category,name_a,name_b,expected,actual,correct,similarity,reason
+1,required,10mm torx screw,torx screw 10 mm/MM,duplicate,duplicate,True,1.0,"all explicit attributes identical after normalization; evidence: length_mm={10}, family={screw}, drive={torx}"
+2,required,10mm torx screw,11mm torx screw,unique,unique,True,1.0,VETO conflict: length_mm {10} vs {11}
+3,required,B/T top cover,Top cover,possible duplicate,possible duplicate,True,0.742,"no conflict but missing/partial attributes: variant partly specified ({b/t, top} vs {top}); evidence: family={cover}"
+4,required,L/T top cover,B/T top cover,unique,unique,True,0.712,"VETO conflict: variant {l/t, top} vs {b/t, top}"
+5,case,10mm torx screw,10MM TORX SCREW,duplicate,duplicate,True,1.0,"all explicit attributes identical after normalization; evidence: length_mm={10}, family={screw}, drive={torx}"
+6,whitespace,  10mm   torx  screw ,10mm torx screw,duplicate,duplicate,True,1.0,"all explicit attributes identical after normalization; evidence: length_mm={10}, family={screw}, drive={torx}"
+7,unit_conversion,10mm torx screw,1 cm torx screw,duplicate,duplicate,True,1.0,"all explicit attributes identical after normalization; evidence: length_mm={10}, family={screw}, drive={torx}"
+8,plural,10mm torx screw,10 mm torx screws,duplicate,duplicate,True,1.0,"all explicit attributes identical after normalization; evidence: length_mm={10}, family={screw}, drive={torx}"
+9,typed_reorder,torx screw 10mm,screw torx 10 mm,duplicate,duplicate,True,0.75,"all explicit attributes identical after normalization; evidence: length_mm={10}, family={screw}, drive={torx}"
+10,unit_conversion,1.5 kW motor,1500 W motor,duplicate,duplicate,True,1.0,"all explicit attributes identical after normalization; evidence: power_w={1500}, family={motor}"
+11,unit_conversion,2 kW motor,2000W motor,duplicate,duplicate,True,1.0,"all explicit attributes identical after normalization; evidence: power_w={2000}, family={motor}"
+12,changed_size,1.5 kW motor,1.1 kW motor,unique,unique,True,1.0,VETO conflict: power_w {1500} vs {1100}
+13,unit_conversion,500 ml bottle cleaner,0.5 l bottle cleaner,duplicate,possible duplicate,False,1.0,"identical description but insufficient identity evidence (needs family + explicit spec, or matching part code); evidence: volume_ml={500}, shared words {bottle, cleaner}"
+14,unit_conversion,1 m hydraulic hose,100 cm hydraulic hose,duplicate,duplicate,True,1.0,"all explicit attributes identical after normalization; evidence: length_mm={1000}, family={hose}, shared words {hydraulic}"
+15,changed_size,1 m hydraulic hose,1.5 m hydraulic hose,unique,unique,True,1.0,VETO conflict: length_mm {1000} vs {1500}
+16,spelling,12mm torx screw,12mm torx scerw,possible duplicate,possible duplicate,True,0.617,"possible spelling variant 'screw'~'scerw'; family '{screw}' on one side only; evidence: length_mm={12}, drive={torx}"
+17,spelling,hex bolt M8x30,hex blot M8x30,possible duplicate,possible duplicate,True,0.628,"possible spelling variant 'bolt'~'blot'; family '{bolt}' on one side only; evidence: head={hex_head}, dims={m8x30}"
+18,spelling,ball bearing 6204,ball baering 6204,possible duplicate,possible duplicate,True,0.625,"possible spelling variant 'bearing'~'baering'; family '{bearing}' on one side only; evidence: code {6204}, shared words {ball}"
+19,changed_size,hex bolt M8x30,hex bolt M8x35,unique,unique,True,1.0,VETO conflict: dims {m8x30} vs {m8x35}
+20,changed_size,hex bolt M8x30,hex bolt M10x30,unique,unique,True,1.0,VETO conflict: dims {m8x30} vs {m10x30}
+21,alias,Hex Bolt M8 x 30 Gr 8.8 ZP,hex bolt m8x30 8.8 zinc plated,duplicate,duplicate,True,1.0,"all explicit attributes identical after normalization; evidence: family={bolt}, head={hex_head}, finish={zinc_plated}, dims={m8x30}, grade={8.8}"
+22,grade_conflict,hex bolt M8x30 8.8,hex bolt M8x30 10.9,unique,unique,True,1.0,VETO conflict: grade {8.8} vs {10.9}
+23,grade_conflict,hex bolt M8x30 A2-70,hex bolt M8x30 A4-70,unique,unique,True,1.0,"VETO conflict: grade {70, a2} vs {70, a4}"
+24,missing_attribute,hex bolt M8x30 8.8,hex bolt M8x30,possible duplicate,possible duplicate,True,1.0,"no conflict but missing/partial attributes: grade '{8.8}' on one side only; evidence: family={bolt}, head={hex_head}, dims={m8x30}"
+25,ordered_dims,flange plate 10x20mm,flange plate 10 x 20 mm,duplicate,duplicate,True,1.0,"all explicit attributes identical after normalization; evidence: family={plate}, dims={10x20mm}, shared words {flange}"
+26,ordered_dims,flange plate 10x20mm,flange plate 20x10mm,unique,unique,True,1.0,VETO conflict: dims {10x20mm} vs {20x10mm}
+27,ordered_dims,flange plate 1x2cm,flange plate 10x20mm,duplicate,duplicate,True,1.0,"all explicit attributes identical after normalization; evidence: family={plate}, dims={10x20mm}, shared words {flange}"
+28,ordered_dims,flange plate 10x20x5mm,flange plate 10x20x6mm,unique,unique,True,1.0,VETO conflict: dims {10x20x5mm} vs {10x20x6mm}
+29,code,bearing 6204-2RS,6204-2RS brg,duplicate,duplicate,True,1.0,"all explicit attributes identical after normalization; evidence: code {62042rs}, family={bearing}"
+30,code_conflict,bearing 6204-2RS,bearing 6205-2RS,unique,unique,True,1.0,VETO conflict: part code {62042rs} vs {62052rs}
+31,code,valve PN-104233,valve PN 104233,duplicate,duplicate,True,1.0,"all explicit attributes identical after normalization; evidence: code {104233}, family={valve}"
+32,code_conflict,valve PN-104233,valve PN-104234,unique,unique,True,1.0,VETO conflict: part code {104233} vs {104234}
+33,missing_code,valve PN-104233 brass,valve brass,possible duplicate,possible duplicate,True,1.0,"no conflict but missing/partial attributes: part code on one side only; evidence: family={valve}, material={brass}"
+34,material_alias,stainless steel 10mm torx screw,SS 10mm torx screw,duplicate,duplicate,True,1.0,"all explicit attributes identical after normalization; evidence: length_mm={10}, family={screw}, drive={torx}, material={stainless_steel}"
+35,material_conflict,stainless steel 10mm torx screw,steel 10mm torx screw,unique,unique,True,0.631,VETO conflict: material {stainless_steel} vs {steel}
+36,material_conflict,brass 10mm torx screw,steel 10mm torx screw,unique,unique,True,0.625,VETO conflict: material {brass} vs {steel}
+37,missing_attribute,10mm torx screw,steel 10mm torx screw,possible duplicate,possible duplicate,True,0.718,"no conflict but missing/partial attributes: material '{steel}' on one side only; evidence: length_mm={10}, family={screw}, drive={torx}"
+38,drive_conflict,10mm torx screw,10mm phillips screw,unique,unique,True,0.417,VETO conflict: drive {torx} vs {phillips}
+39,finish_conflict,10mm torx screw zinc plated,10mm torx screw galvanized,unique,unique,True,0.576,VETO conflict: finish {zinc_plated} vs {galvanized}
+40,finish_alias,10mm torx screw ZP,10mm torx screw zinc-plated,duplicate,duplicate,True,1.0,"all explicit attributes identical after normalization; evidence: length_mm={10}, family={screw}, drive={torx}, finish={zinc_plated}"
+41,missing_attribute,M6 hex nut,M6 hex nut zinc plated,possible duplicate,possible duplicate,True,0.667,"no conflict but missing/partial attributes: finish '{zinc_plated}' on one side only; evidence: family={nut}, head={hex_head}, thread={m6}"
+42,family_conflict,M6 hex nut,M6 hex bolt,unique,unique,True,0.567,VETO conflict: family {nut} vs {bolt}
+43,thread_conflict,M6 hex nut,M8 hex nut,unique,unique,True,1.0,VETO conflict: thread {m6} vs {m8}
+44,case,M6 hex nut,M6 HEX NUT,duplicate,duplicate,True,1.0,"all explicit attributes identical after normalization; evidence: family={nut}, head={hex_head}, thread={m6}"
+45,fraction,1/4 in hex bolt,1/2 in hex bolt,unique,unique,True,1.0,VETO conflict: special {frac:1/4in} vs {frac:1/2in}
+46,fraction,"1/4"" hex bolt",1/4 in hex bolt,possible duplicate,possible duplicate,True,1.0,"uncertain specification - review: A: fraction; B: fraction; evidence: family={bolt}, head={hex_head}, special={frac:1/4in}"
+47,fraction,1/4 in hex bolt,6.35mm hex bolt,possible duplicate,possible duplicate,True,1.0,"uncertain specification - review: A: fraction; length_mm on one side only; special '{frac:1/4in}' on one side only; evidence: family={bolt}, head={hex_head}"
+48,range,O-ring 10-20mm,O-ring 10-20mm,possible duplicate,possible duplicate,True,1.0,"uncertain specification - review: A: range; B: range; evidence: family={o_ring}, special={range:10-20mm}"
+49,range,O-ring 10-20mm,O-ring 10-30mm,unique,unique,True,1.0,VETO conflict: special {range:10-20mm} vs {range:10-30mm}
+50,alias,O ring 20mm NBR,o-ring 20 mm nbr,duplicate,duplicate,True,1.0,"all explicit attributes identical after normalization; evidence: length_mm={20}, family={o_ring}, material={nbr}"
+51,material_conflict,O-ring 20mm NBR,O-ring 20mm viton,unique,unique,True,0.53,VETO conflict: material {nbr} vs {viton}
+52,generic,screw,screw,possible duplicate,possible duplicate,True,1.0,"identical description but insufficient identity evidence (needs family + explicit spec, or matching part code); evidence: family={screw}"
+53,generic,assorted screws,assorted screws,possible duplicate,possible duplicate,True,1.0,uncertain specification - review: A: vague term 'assorted'; B: vague term 'assorted'; evidence: family={screw}
+54,generic,misc parts,misc parts,possible duplicate,possible duplicate,True,1.0,uncertain specification - review: A: vague term 'misc'; B: vague term 'misc'; evidence: shared words {parts}
+55,generic,top cover,top cover,possible duplicate,possible duplicate,True,1.0,"identical description but insufficient identity evidence (needs family + explicit spec, or matching part code); evidence: family={cover}, variant={top}"
+56,variant_conflict,top cover,bottom cover,unique,unique,True,0.548,VETO conflict: variant {top} vs {bottom}
+57,variant_conflict,LH bracket 50mm,RH bracket 50mm,unique,unique,True,0.617,VETO conflict: variant {lh} vs {rh}
+58,variant_alias,L/H bracket 50mm,LH bracket 50mm,duplicate,duplicate,True,1.0,"all explicit attributes identical after normalization; evidence: length_mm={50}, family={bracket}, variant={lh}"
+59,missing_prefix,LH bracket 50mm,bracket 50mm,possible duplicate,possible duplicate,True,0.662,"no conflict but missing/partial attributes: variant '{lh}' on one side only; evidence: length_mm={50}, family={bracket}"
+60,variant_conflict,B/T top cover,X/Y top cover,unique,unique,True,0.673,"VETO conflict: variant {b/t, top} vs {top, x/y}"
+61,unrelated,10mm torx screw,M6 hex nut,unique,unique,True,0.045,VETO conflict: family {screw} vs {nut}
+62,unrelated,ball bearing 6204,1.5 kW motor,unique,unique,True,0.059,VETO conflict: family {bearing} vs {motor}
+63,color_conflict,red paint 1 l,blue paint 1 l,unique,unique,True,0.535,VETO conflict: color {red} vs {blue}
+64,unit_conversion,red paint 1 l,red paint 1000 ml,duplicate,duplicate,True,1.0,"all explicit attributes identical after normalization; evidence: volume_ml={1000}, family={paint}, color={red}"
+65,spacing,24 V relay,24V relay,duplicate,duplicate,True,1.0,"all explicit attributes identical after normalization; evidence: voltage_v={24}, family={relay}"
+66,changed_size,24 V relay,12 V relay,unique,unique,True,1.0,VETO conflict: voltage_v {24} vs {12}
+67,missing_attribute,24 V relay,relay,possible duplicate,possible duplicate,True,1.0,no conflict but missing/partial attributes: voltage_v on one side only; evidence: family={relay}
+68,unit_conversion,10 A fuse,10000 mA fuse,duplicate,duplicate,True,1.0,"all explicit attributes identical after normalization; evidence: current_a={10}, family={fuse}"
+69,changed_size,10 A fuse,16 A fuse,unique,unique,True,1.0,VETO conflict: current_a {10} vs {16}
+70,spelling,6 bar pressure sensor,6 bar pressure sensr,possible duplicate,possible duplicate,True,0.649,"possible spelling variant 'sensor'~'sensr'; family '{sensor}' on one side only; evidence: pressure_bar={6}, shared words {pressure}"
+71,incomparable_units,6 bar pressure sensor,87 psi pressure sensor,possible duplicate,possible duplicate,True,1.0,"uncertain specification - review: incomparable units pressure_bar vs pressure_psi (no conversion assumed); pressure_bar on one side only; pressure_psi on one side only; evidence: family={sensor}, shared words {pressure}"
+72,changed_size,6 bar pressure sensor,10 bar pressure sensor,unique,unique,True,1.0,VETO conflict: pressure_bar {6} vs {10}
+73,bare_number,pump 24,pump 36,unique,unique,True,1.0,VETO conflict: nums {24} vs {36}
+74,extra_word,10mm torx screw,10mm torx machine screw,possible duplicate,possible duplicate,True,0.69,"same family/specs but description differs (- vs {machine}); evidence: length_mm={10}, family={screw}, drive={torx}"
+75,word_order,cover plate,plate cover,possible duplicate,possible duplicate,True,0.727,"same words but free-text order differs ('cover plate' vs 'plate cover'); reorder not auto-accepted; evidence: family={cover, plate}"
+76,extra_word,steel shaft 20mm,steel shaft 20mm keyed,possible duplicate,possible duplicate,True,0.726,"same family/specs but description differs (- vs {keyed}); evidence: length_mm={20}, family={shaft}, material={steel}"
+77,alias,countersunk M5x20 torx screw,csk M5x20 torx screw,duplicate,duplicate,True,1.0,"all explicit attributes identical after normalization; evidence: family={screw}, drive={torx}, head={countersunk}, dims={m5x20}"
+78,head_conflict,pan M5x20 torx screw,countersunk M5x20 torx screw,unique,unique,True,0.583,VETO conflict: head {pan} vs {countersunk}
+79,descriptor,timing belt 1200mm,v-belt 1200mm,unique,unique,True,0.235,insufficient shared identity evidence; evidence: length_mm={1200}
+80,vague,approx 10mm spacer,10mm spacer,possible duplicate,possible duplicate,True,0.566,"uncertain specification - review: A: vague term 'approx'; evidence: length_mm={10}, shared words {spacer}"
+81,unrelated,10mm torx screw,hydraulic hose 10mm,unique,unique,True,0.125,VETO conflict: family {screw} vs {hose}
+82,unicode,Ø10mm steel shaft,dia 10 mm steel shaft,duplicate,duplicate,True,1.0,"all explicit attributes identical after normalization; evidence: length_mm={10}, family={shaft}, material={steel}, shared words {dia}"

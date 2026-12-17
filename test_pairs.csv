@@ -1,0 +1,83 @@
+id,name_a,name_b,expected,category
+1,10mm torx screw,torx screw 10 mm/MM,duplicate,required
+2,10mm torx screw,11mm torx screw,unique,required
+3,B/T top cover,Top cover,possible duplicate,required
+4,L/T top cover,B/T top cover,unique,required
+5,10mm torx screw,10MM TORX SCREW,duplicate,case
+6,  10mm   torx  screw ,10mm torx screw,duplicate,whitespace
+7,10mm torx screw,1 cm torx screw,duplicate,unit_conversion
+8,10mm torx screw,10 mm torx screws,duplicate,plural
+9,torx screw 10mm,screw torx 10 mm,duplicate,typed_reorder
+10,1.5 kW motor,1500 W motor,duplicate,unit_conversion
+11,2 kW motor,2000W motor,duplicate,unit_conversion
+12,1.5 kW motor,1.1 kW motor,unique,changed_size
+13,500 ml bottle cleaner,0.5 l bottle cleaner,duplicate,unit_conversion
+14,1 m hydraulic hose,100 cm hydraulic hose,duplicate,unit_conversion
+15,1 m hydraulic hose,1.5 m hydraulic hose,unique,changed_size
+16,12mm torx screw,12mm torx scerw,possible duplicate,spelling
+17,hex bolt M8x30,hex blot M8x30,possible duplicate,spelling
+18,ball bearing 6204,ball baering 6204,possible duplicate,spelling
+19,hex bolt M8x30,hex bolt M8x35,unique,changed_size
+20,hex bolt M8x30,hex bolt M10x30,unique,changed_size
+21,Hex Bolt M8 x 30 Gr 8.8 ZP,hex bolt m8x30 8.8 zinc plated,duplicate,alias
+22,hex bolt M8x30 8.8,hex bolt M8x30 10.9,unique,grade_conflict
+23,hex bolt M8x30 A2-70,hex bolt M8x30 A4-70,unique,grade_conflict
+24,hex bolt M8x30 8.8,hex bolt M8x30,possible duplicate,missing_attribute
+25,flange plate 10x20mm,flange plate 10 x 20 mm,duplicate,ordered_dims
+26,flange plate 10x20mm,flange plate 20x10mm,unique,ordered_dims
+27,flange plate 1x2cm,flange plate 10x20mm,duplicate,ordered_dims
+28,flange plate 10x20x5mm,flange plate 10x20x6mm,unique,ordered_dims
+29,bearing 6204-2RS,6204-2RS brg,duplicate,code
+30,bearing 6204-2RS,bearing 6205-2RS,unique,code_conflict
+31,valve PN-104233,valve PN 104233,duplicate,code
+32,valve PN-104233,valve PN-104234,unique,code_conflict
+33,valve PN-104233 brass,valve brass,possible duplicate,missing_code
+34,stainless steel 10mm torx screw,SS 10mm torx screw,duplicate,material_alias
+35,stainless steel 10mm torx screw,steel 10mm torx screw,unique,material_conflict
+36,brass 10mm torx screw,steel 10mm torx screw,unique,material_conflict
+37,10mm torx screw,steel 10mm torx screw,possible duplicate,missing_attribute
+38,10mm torx screw,10mm phillips screw,unique,drive_conflict
+39,10mm torx screw zinc plated,10mm torx screw galvanized,unique,finish_conflict
+40,10mm torx screw ZP,10mm torx screw zinc-plated,duplicate,finish_alias
+41,M6 hex nut,M6 hex nut zinc plated,possible duplicate,missing_attribute
+42,M6 hex nut,M6 hex bolt,unique,family_conflict
+43,M6 hex nut,M8 hex nut,unique,thread_conflict
+44,M6 hex nut,M6 HEX NUT,duplicate,case
+45,1/4 in hex bolt,1/2 in hex bolt,unique,fraction
+46,"1/4"" hex bolt",1/4 in hex bolt,possible duplicate,fraction
+47,1/4 in hex bolt,6.35mm hex bolt,possible duplicate,fraction
+48,O-ring 10-20mm,O-ring 10-20mm,possible duplicate,range
+49,O-ring 10-20mm,O-ring 10-30mm,unique,range
+50,O ring 20mm NBR,o-ring 20 mm nbr,duplicate,alias
+51,O-ring 20mm NBR,O-ring 20mm viton,unique,material_conflict
+52,screw,screw,possible duplicate,generic
+53,assorted screws,assorted screws,possible duplicate,generic
+54,misc parts,misc parts,possible duplicate,generic
+55,top cover,top cover,possible duplicate,generic
+56,top cover,bottom cover,unique,variant_conflict
+57,LH bracket 50mm,RH bracket 50mm,unique,variant_conflict
+58,L/H bracket 50mm,LH bracket 50mm,duplicate,variant_alias
+59,LH bracket 50mm,bracket 50mm,possible duplicate,missing_prefix
+60,B/T top cover,X/Y top cover,unique,variant_conflict
+61,10mm torx screw,M6 hex nut,unique,unrelated
+62,ball bearing 6204,1.5 kW motor,unique,unrelated
+63,red paint 1 l,blue paint 1 l,unique,color_conflict
+64,red paint 1 l,red paint 1000 ml,duplicate,unit_conversion
+65,24 V relay,24V relay,duplicate,spacing
+66,24 V relay,12 V relay,unique,changed_size
+67,24 V relay,relay,possible duplicate,missing_attribute
+68,10 A fuse,10000 mA fuse,duplicate,unit_conversion
+69,10 A fuse,16 A fuse,unique,changed_size
+70,6 bar pressure sensor,6 bar pressure sensr,possible duplicate,spelling
+71,6 bar pressure sensor,87 psi pressure sensor,possible duplicate,incomparable_units
+72,6 bar pressure sensor,10 bar pressure sensor,unique,changed_size
+73,pump 24,pump 36,unique,bare_number
+74,10mm torx screw,10mm torx machine screw,possible duplicate,extra_word
+75,cover plate,plate cover,possible duplicate,word_order
+76,steel shaft 20mm,steel shaft 20mm keyed,possible duplicate,extra_word
+77,countersunk M5x20 torx screw,csk M5x20 torx screw,duplicate,alias
+78,pan M5x20 torx screw,countersunk M5x20 torx screw,unique,head_conflict
+79,timing belt 1200mm,v-belt 1200mm,unique,descriptor
+80,approx 10mm spacer,10mm spacer,possible duplicate,vague
+81,10mm torx screw,hydraulic hose 10mm,unique,unrelated
+82,Ø10mm steel shaft,dia 10 mm steel shaft,duplicate,unicode
